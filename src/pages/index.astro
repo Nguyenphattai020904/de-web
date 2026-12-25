@@ -4,13 +4,13 @@ import Order from "../components/Order.astro";
 import Shelf from "../components/Shelf.astro";
 import Stage from "../components/Stage.astro";
 import Base from "../layouts/Base.astro";
-import { SHOES } from "../giay.mjs";
+import { bay, dauTrang, GOC } from "../hang.mjs";
 ---
 
-<Base title="Đế, giày xem được cả mặt dưới" description="Năm đôi bán chạy, xoay 3D xem đủ mọi góc, lật cả đế lên. Website mẫu, không bán hàng thật.">
+<Base title="Đế, giày xem được cả mặt dưới" description="Giày xoay 3D xem đủ mọi góc, lật cả đế lên, đo chân ra cỡ. Website mẫu, không bán hàng thật.">
   <main>
-    <h1 class="hide">Đế, năm đôi giày bán chạy xem được bằng 3D</h1>
-    <Stage id={SHOES[0].id} />
+    <h1 class="hide">Đế, giày xem được bằng 3D</h1>
+    <Stage id={dauTrang(bay(GOC))[0].id} />
     <Shelf />
     <Foot />
     <Order />

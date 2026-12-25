@@ -2,8 +2,10 @@
 // kích thước (cm) đo từ bản quét 3D nên là thật.
 //
 // Màu tường của từng đôi lấy từ dưới đế của đúng đôi đó, đặt trong src/styles.css ([data-wall]).
-// Tên giày dùng chữ Anybody bản rộng: phông này vẽ hỏng dấu nặng ở bản rộng và chữ g bị sàn che,
-// nên tên mới phải tránh dấu nặng và các nét thò xuống dưới dòng.
+// Đây là dữ liệu ban đầu và phần chỉ giày đã quét 3D mới có (see, far, glow, orbit, size).
+// Tên, giá, số còn… thì cửa hàng đọc từ kho (kho.mjs), sửa được trong trang quản trị.
+//
+// hex: màu dưới đế, cũng là màu tường. left: số còn theo từng cỡ, từ cỡ nhỏ nhất.
 
 export const VIEWS = [
   { id: "hong", name: "Hông", full: "Bên hông", orbit: [90, 82] },
@@ -18,6 +20,7 @@ export const SHOES = [
     id: "canh",
     name: "Cánh",
     type: "Giày da đục lỗ, nam",
+    group: "giay-nam",
     price: 1290000,
     sizes: [38, 44],
     intro: "Đường đục lỗ ở mũi uốn như cánh chim. Dây và đế cùng một màu.",
@@ -30,9 +33,9 @@ export const SHOES = [
     },
     facts: { "Thân giày": "Da bò", Đế: "Cao su, gót 3 cm", "Đi với": "Quần tây, quần jean sẫm" },
     colors: [
-      { id: "cam", name: "Nâu, đế cam" },
-      { id: "hong", name: "Cát, đế hồng" },
-      { id: "reu", name: "Rêu, đế gạch" },
+      { id: "cam", name: "Nâu, đế cam", hex: "#ee7b3a", left: [3, 6, 9, 11, 8, 4, 2] },
+      { id: "hong", name: "Cát, đế hồng", hex: "#dc8d7f", left: [3, 0, 4, 5, 4, 3, 1] },
+      { id: "reu", name: "Rêu, đế gạch", hex: "#8e3f38", left: [0, 3, 4, 6, 5, 3, 0] },
     ],
     size: { dai: 31.2, rong: 11.1, cao: 11.4 },
   },
@@ -40,7 +43,9 @@ export const SHOES = [
     id: "luoi",
     name: "Lười",
     type: "Giày lười, nam",
+    group: "giay-nam",
     price: 890000,
+    was: 990000,
     sizes: [38, 44],
     intro: "Xỏ vào là đi. Dây chạy một vòng quanh cổ giày, thắt nơ ở trước.",
     see: {
@@ -51,13 +56,14 @@ export const SHOES = [
       de: "Đế xanh liền một tấm, mặt nhám để khỏi trơn.",
     },
     facts: { "Thân giày": "Da lộn", Đế: "Cao su, gót 1 cm", "Đi với": "Quần short, kaki" },
-    colors: [{ id: "xanh", name: "Xanh đậm, đế xanh trời" }],
+    colors: [{ id: "xanh", name: "Xanh đậm, đế xanh trời", hex: "#6ea6ea", left: [4, 7, 10, 8, 6, 3, 0] }],
     size: { dai: 28.7, rong: 11.5, cao: 9.8 },
   },
   {
     id: "sen",
     name: "Sen",
     type: "Giày cao gót, nữ",
+    group: "giay-nu",
     price: 790000,
     sizes: [35, 40],
     intro: "Màu hoa sen, gót vuông vừa phải. Có một miếng cam giấu dưới đế.",
@@ -69,7 +75,7 @@ export const SHOES = [
       de: "Miếng cam nằm dưới ức bàn chân, người đi sau mới thấy.",
     },
     facts: { "Thân giày": "Da lộn", Đế: "Gót vuông, chừng 5 cm", "Đi với": "Váy công sở, quần ống đứng" },
-    colors: [{ id: "hong", name: "Hồng sen, đế cam" }],
+    colors: [{ id: "hong", name: "Hồng sen, đế cam", hex: "#d4611f", left: [5, 8, 9, 7, 4, 2] }],
     far: 92, // gót cao, nhìn từ mũi và gót cần lùi ra
     size: { dai: 25.6, rong: 8.6, cao: 12.3 },
   },
@@ -77,6 +83,7 @@ export const SHOES = [
     id: "linh",
     name: "Lính",
     type: "Giày cổ lửng, nam",
+    group: "giay-nam",
     price: 1390000,
     sizes: [38, 44],
     intro: "Dáng giày lính xưa, thêm cổ xanh. Lật lên thấy đế cũng xanh.",
@@ -88,7 +95,7 @@ export const SHOES = [
       de: "Đế da gắn từng ô cao su xanh cho bám đường.",
     },
     facts: { "Thân giày": "Da bò sáp", Đế: "Da gắn cao su, gót 3 cm", "Đi với": "Quần jean, kaki" },
-    colors: [{ id: "reu", name: "Nâu rêu, cổ xanh" }],
+    colors: [{ id: "reu", name: "Nâu rêu, cổ xanh", hex: "#2f4577", left: [3, 5, 8, 10, 7, 4, 3] }],
     glow: 2.6, // đế gần như đen
     far: 88, // cổ cao, nhìn từ mũi và gót cần lùi ra
     size: { dai: 32.7, rong: 12.2, cao: 15.8 },
@@ -97,6 +104,7 @@ export const SHOES = [
     id: "go",
     name: "Gỗ",
     type: "Giày cổ cao, nữ",
+    group: "giay-nu",
     price: 1190000,
     sizes: [35, 40],
     intro: "Da màu mật, hai vòng dây quấn cổ. Gót xếp từng lớp như thớ gỗ.",
@@ -108,7 +116,7 @@ export const SHOES = [
       de: "Đế khâu viền, có mảng nhám hình bầu dục ở trước.",
     },
     facts: { "Thân giày": "Da bò", Đế: "Gót xếp lớp, chừng 7 cm", "Đi với": "Quần jean ôm, váy dài" },
-    colors: [{ id: "mat", name: "Mật ong, gót gỗ" }],
+    colors: [{ id: "mat", name: "Mật ong, gót gỗ", hex: "#4d4522", left: [1, 4, 6, 5, 3, 0] }],
     far: 96, // giày cao, lùi ra cho khỏi chạm mép
     orbit: { hong: [-90, 82] }, // khóa cài nằm ở bên kia
     size: { dai: 24.4, rong: 9, cao: 18.9 },
@@ -124,10 +132,6 @@ export const light = (s, phi) => {
   return 1 + (s.glow ?? 1.1) * t * t * (3 - 2 * t);
 };
 
-export const shoe = (id) => SHOES.find((s) => s.id === id) ?? SHOES[0];
-/** Cỡ chọn sẵn khi khách chưa đo chân. */
-export const middle = (s) => Math.round((s.sizes[0] + s.sizes[1]) / 2);
-export const color = (s, id) => s.colors.find((c) => c.id === id) ?? s.colors[0];
 export const file = (s, c) => `${s.id}-${c.id}`;
 export const orbitOf = (s, view) => s.orbit?.[view] ?? VIEWS.find((v) => v.id === view).orbit;
 export const money = (n) => `${n.toLocaleString("vi-VN")}đ`;

@@ -1,0 +1,30 @@
+---
+// Nhìn kỹ một đôi: bốn góc chụp gần và thông số. src/scripts/doi.js vẽ lại khi đổi màu hoặc kho khác đi.
+import { VIEWS } from "../giay.mjs";
+import { coText, gocNhin } from "../hang.mjs";
+
+const { s } = Astro.props; // không có s: trang dùng chung cho đôi thêm sau
+const num = (n: number) => String(n).replace(".", ",");
+---
+
+<section class="close" aria-labelledby="ky" data-close={s?.id ?? ""} data-wall={s?.colors[0].wall}>
+  <h2 id="ky">Nhìn kỹ</h2>
+  {
+    s && (
+      <>
+        {gocNhin(s, s.colors[0]).filter((v) => v.id !== "hong").map((v) => (
+          <figure class={v.id}>
+            <img src={v.src} width="1500" height="1000" alt="" loading="lazy" data-close-img={v.id} />
+            <figcaption><b>{VIEWS.find((x) => x.id === v.id)!.full}.</b> {v.text}</figcaption>
+          </figure>
+        ))}
+        <dl>
+          {s.facts.map((f) => <div><dt>{f.ten}</dt><dd>{f.noi_dung}</dd></div>)}
+          <div><dt>Kích thước chiếc trong hình</dt><dd>dài {num(s.size.dai)}, rộng {num(s.size.rong)}, cao {num(s.size.cao)} cm</dd></div>
+          <div><dt>Có cỡ</dt><dd>{coText(s)}</dd></div>
+        </dl>
+      </>
+    )
+  }
+  <script src="../scripts/doi.js"></script>
+</section>

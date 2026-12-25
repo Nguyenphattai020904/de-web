@@ -1,30 +1,34 @@
 ---
-// Kệ giày: năm đôi đứng cạnh nhau, giữ đúng tỉ lệ thật vì chụp từ bản quét cùng một khoảng cách.
-import { anh } from "../anh.mjs";
-import co from "../anh/co.json";
-import { file, money, SHOES } from "../giay.mjs";
+// Kệ giày: các đôi đứng cạnh nhau, giữ đúng tỉ lệ thật vì chụp từ bản quét cùng một khoảng cách.
+// Kho khác dữ liệu ban đầu thì src/scripts/web.js vẽ lại, sửa thẻ ở đây thì sửa cả bên đó.
+import { money } from "../giay.mjs";
+import { bay, cauTiLe, duongDoi, GOC, hinhKe } from "../hang.mjs";
 
 const { but } = Astro.props;
-const list = SHOES.filter((s) => s.id !== but);
+const list = bay(GOC).filter((s) => s.id !== but);
+const text = GOC.noi_dung;
 ---
 
-<section class="shelf" id="ke" aria-labelledby="ke-ten">
-  <h2 id="ke-ten"><slot>Năm đôi bán chạy nhất</slot></h2>
+<section class="shelf" id="ke" aria-labelledby="ke-ten" data-shelf>
+  {but === undefined ? <h2 id="ke-ten" data-chu="ke_ten">{text.ke_ten}</h2> : <h2 id="ke-ten">Đôi khác trên kệ</h2>}
   <ul tabindex="0" aria-labelledby="ke-ten">
     {
-      list.map((s) => (
-        <li data-wall={file(s, s.colors[0])}>
-          <a href={`/doi/${s.id}/`}>
-            <span class="stand" data-size={s.id}>
-              <img src={anh(`${file(s, s.colors[0])}-ke`)} width={co[`${file(s, s.colors[0])}-ke`][0]} height={co[`${file(s, s.colors[0])}-ke`][1]} alt="" loading="lazy" />
-            </span>
-            <b>{s.name}</b>
-            <span>{s.type}</span>
-            <span>{money(s.price)}</span>
-          </a>
-        </li>
-      ))
+      list.map((s) => {
+        const hinh = hinhKe(s)!;
+        return (
+          <li data-wall={s.colors[0].wall}>
+            <a href={duongDoi(s.id)}>
+              <span class="stand" data-size={s.id}>
+                <img src={hinh.src} width={hinh.rong} height={hinh.cao} alt="" loading="lazy" />
+              </span>
+              <b>{s.name}</b>
+              <span>{s.type}</span>
+              <span>{money(s.price)}{s.was && <s><span class="hide">Giá cũ </span>{money(s.was)}</s>}</span>
+            </a>
+          </li>
+        );
+      })
     }
   </ul>
-  <p class="small">Hình giữ đúng tỉ lệ thật: đôi nào to hơn ngoài đời thì trên kệ cũng to hơn.</p>
+  <p class="small" data-scale>{cauTiLe(list)}</p>
 </section>

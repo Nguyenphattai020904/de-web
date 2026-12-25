@@ -1,0 +1,19 @@
+---
+// Trang dùng chung cho các đôi shop thêm trong trang quản trị: /doi/?giay=ten-doi.
+// Các đôi đó chỉ có trong trình duyệt người xem nên không dựng sẵn được.
+import Close from "../../components/Close.astro";
+import Order from "../../components/Order.astro";
+import Shelf from "../../components/Shelf.astro";
+import Stage from "../../components/Stage.astro";
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Xem một đôi, Đế" description="Đôi giày shop vừa thêm. Website mẫu, không bán hàng thật.">
+  <noscript><p class="lost">Cần bật JavaScript để xem đôi này. <a href="/">Về xem kệ giày</a></p></noscript>
+  <main hidden>
+    <Stage only />
+    <Close />
+    <Order />
+    <Shelf but="" />
+  </main>
+</Base>

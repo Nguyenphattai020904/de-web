@@ -1,37 +1,20 @@
 ---
-import { anh } from "../../anh.mjs";
+import Close from "../../components/Close.astro";
 import Order from "../../components/Order.astro";
 import Shelf from "../../components/Shelf.astro";
 import Stage from "../../components/Stage.astro";
-import { file, SHOES, VIEWS } from "../../giay.mjs";
+import { bay, GOC } from "../../hang.mjs";
 import Base from "../../layouts/Base.astro";
 
-export const getStaticPaths = () => SHOES.map((s) => ({ params: { id: s.id }, props: { s } }));
+export const getStaticPaths = () => bay(GOC).map((s) => ({ params: { id: s.id }, props: { s } }));
 const { s } = Astro.props;
-const c = s.colors[0];
-const num = (n: number) => String(n).replace(".", ",");
 ---
 
 <Base title={`Đôi ${s.name}, ${s.type.toLowerCase()}, Đế`} description={`${s.intro} Xem bằng 3D. Website mẫu, không bán hàng thật.`} share={`/chia-se/${s.id}.jpg`}>
   <main>
     <Stage id={s.id} only />
-    <section class="close" aria-labelledby="ky" data-close data-wall={file(s, c)}>
-      <h2 id="ky">Nhìn kỹ</h2>
-      {
-        ["mui", "tren", "got", "de"].map((v) => (
-          <figure class={v}>
-            <img src={anh(`${file(s, c)}-${v}`)} width="1500" height="1000" alt="" loading="lazy" data-close-img={v} />
-            <figcaption><b>{VIEWS.find((x) => x.id === v)!.full}.</b> {s.see[v]}</figcaption>
-          </figure>
-        ))
-      }
-      <dl>
-        {Object.entries(s.facts).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-        <div><dt>Kích thước chiếc trong hình</dt><dd>dài {num(s.size.dai)}, rộng {num(s.size.rong)}, cao {num(s.size.cao)} cm</dd></div>
-        <div><dt>Có cỡ</dt><dd>{s.sizes[0]} đến {s.sizes[1]}</dd></div>
-      </dl>
-    </section>
+    <Close s={s} />
     <Order id={s.id} />
-    <Shelf but={s.id}>Bốn đôi còn lại</Shelf>
+    <Shelf but={s.id} />
   </main>
 </Base>

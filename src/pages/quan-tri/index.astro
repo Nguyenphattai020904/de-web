@@ -1,0 +1,27 @@
+---
+// Trang quản trị mẫu. Bộ quản trị nằm ở src/quan-tri (bản chép, đừng sửa ở đó), phần riêng của Đế ở src/scripts/quan-tri.js.
+import text from "../../fonts/be-vietnam-400-latin.woff2?url";
+import textVi from "../../fonts/be-vietnam-400-vietnamese.woff2?url";
+import "../../phong.css";
+import "../../quan-tri/quan-tri.css";
+import "../../quan-tri-de.css";
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quản trị, Đế</title>
+    <meta name="description" content="Trang quản trị của shop giày mẫu Đế." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#17140f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {[text, textVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <div id="quan-tri"></div>
+    <noscript><p>Trang quản trị cần bật JavaScript. <a href="/">Về cửa hàng</a></p></noscript>
+    <script src="../../scripts/quan-tri.js"></script>
+  </body>
+</html>

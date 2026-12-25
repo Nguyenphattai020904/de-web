@@ -3,6 +3,7 @@
 import { anh } from "../anh.mjs";
 import co from "../anh/co.json";
 import { sizeFor } from "../giay.mjs";
+import { GOC } from "../hang.mjs";
 
 const start = 25;
 const rows = [22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5, 26, 26.5, 27, 27.5];
@@ -10,8 +11,8 @@ const rows = [22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5, 26, 26.5, 27, 27.5];
 
 <section class="feet" id="do-chan" aria-labelledby="do-chan-ten">
   <div class="feet-text">
-    <h2 id="do-chan-ten">Đo chân, ra cỡ</h2>
-    <p>Đứng lên tờ giấy, gót sát tường, đánh dấu đầu ngón dài nhất. Đo từ mép giấy tới dấu rồi kéo thước cho khớp.</p>
+    <h2 id="do-chan-ten" data-chu="do_ten">{GOC.noi_dung.do_ten}</h2>
+    <p data-chu="do_loi">{GOC.noi_dung.do_loi}</p>
   </div>
   <div class="ruler" data-ruler>
     <div class="sole"><img src={anh("canh-cam-lat")} width={co["canh-cam-lat"][0]} height={co["canh-cam-lat"][1]} alt="" loading="lazy" data-sole /></div>

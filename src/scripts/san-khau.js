@@ -1,7 +1,9 @@
 // Sân khấu 3D. Hình chụp sẵn hiện trước, mẫu 3D mở xong thì thế chỗ.
-import { anh } from "../anh.mjs";
-import { FAR, file, light, money, NEAR, orbitOf, SHOES, VIEWS } from "../giay.mjs";
-import { calm, now, pick, watch } from "./chung.js";
+import { FAR, file, light, NEAR, orbitOf, VIEWS } from "../giay.mjs";
+import { bay, conHang, conText, dauTrang, duongDoi, gocNhin, GOC } from "../hang.mjs";
+import { h, same } from "../quan-tri/chung.js";
+import { calm, chuWeb, now, pick, tabs, vang, watch } from "./chung.js";
+import { chu, gia, tuong } from "./ve.js";
 
 const stage = document.querySelector("[data-stage]");
 const $ = (name) => stage.querySelector(`[data-${name}]`);
@@ -9,7 +11,6 @@ const still = $("still");
 const word = $("word");
 const zoom = $("zoom");
 const hint = $("hint");
-const buttons = [...$("views").children];
 const RAD = Math.PI / 180;
 
 let view = "hong";
@@ -17,20 +18,35 @@ let mv = null; // thẻ model-viewer, có rồi nghĩa là đã mở 3D
 let live = false; // mẫu 3D của đúng đôi đang chọn đã hiện
 let touched = false; // người xem đã tự xoay hoặc bấm góc nhìn
 let turn = 0; // lần đổi đôi mới nhất, để lần cũ chạy xong không đè lên
+let goc = gocNhin(now().s, now().c); // các góc, hoặc các ảnh nếu đôi này chưa quét 3D
 
 /* ---------- Tên giày to phía sau: bè ra hoặc thon lại cho vừa bề ngang ---------- */
 
 // Bề ngang chữ (em) khi chữ thon nhất 50% và bè nhất 150%, đo từ phông Anybody 900.
 const EM = { Cánh: [1.49, 4.27], Lười: [1.19, 3.46], Sen: [1.12, 3.23], Lính: [1.18, 3.44], Gỗ: [0.74, 2.22] };
+/** Tên shop tự đặt thì đo ngay trên trang. Phông chưa tải xong thì chưa nhớ số đo. */
+const measure = (name) => {
+  word.style.fontSize = "100px";
+  const em = [50, 150].map((n) => {
+    word.style.fontStretch = `${n}%`;
+    return word.getBoundingClientRect().width / 100;
+  });
+  if (document.fonts.check('900 100px "Anybody"', name)) EM[name] = em;
+  return em;
+};
 const fit = () => {
-  const [thin, wide] = EM[word.textContent];
+  const name = word.textContent;
+  const dot = /\u0323/.test(name.normalize("NFD")); // phông vẽ hỏng dấu nặng khi bè hơn 100%
+  word.parentElement.toggleAttribute("data-low", dot || /[gjpqy]/.test(name)); // nét thò xuống thì nâng chữ lên khỏi mép sàn
+  const [thin, wide] = EM[name] ?? measure(name);
   const room = word.parentElement.clientWidth * 0.94;
   const tall = word.parentElement.clientHeight * 0.96;
   const size = Math.min(tall, room / thin);
   word.style.fontSize = `${size}px`;
-  word.style.fontStretch = `${Math.min(150, Math.max(50, 50 + ((room / size - thin) / (wide - thin)) * 100))}%`;
+  word.style.fontStretch = `${Math.min(dot ? 100 : 150, Math.max(50, 50 + ((room / size - thin) / (wide - thin)) * 100))}%`;
 };
 new ResizeObserver(fit).observe(word.parentElement);
+document.fonts.addEventListener("loadingdone", fit);
 
 const say = (text) => (hint.textContent = text);
 
@@ -38,9 +54,8 @@ const say = (text) => (hint.textContent = text);
 
 const mark = (id) => {
   view = id;
-  for (const b of buttons) b.setAttribute("aria-pressed", b.dataset.seeFrom === id);
-  const text = now().s.see[id];
-  if ($("see").textContent !== text) $("see").textContent = text;
+  for (const b of $("views").children) b.setAttribute("aria-pressed", b.dataset.seeFrom === id);
+  chu($("see"), goc.find((g) => g.id === id)?.text ?? "Đôi này chưa có ảnh.");
 };
 
 const under = (phi) => {
@@ -66,14 +81,14 @@ const aim = (theta, phi, jump = false) => {
 
 const see = (id) => {
   mark(id);
-  const [theta, phi] = orbitOf(now().s, id);
-  if (live) aim(theta, phi);
-  else {
-    const { s, c } = now();
-    still.src = anh(`${file(s, c)}-${id}`);
-    still.alt = `Đôi ${s.name}, góc ${VIEWS.find((v) => v.id === id).full.toLowerCase()}`;
-    under(phi);
-  }
+  const { s, c } = now();
+  const [theta, phi] = c.ba ? orbitOf(s, id) : [90, 82];
+  if (live) return aim(theta, phi);
+  const g = goc.find((x) => x.id === id);
+  still.hidden = !g;
+  if (g && still.getAttribute("src") !== g.src) still.src = g.src;
+  still.alt = g ? `Đôi ${s.name}, ${g.full}` : "";
+  under(phi);
 };
 
 // Xoay bằng tay tới gần góc nào thì lời tả đổi theo góc đó.
@@ -121,8 +136,18 @@ const set3d = (on) => {
 
 const spin = () => mv && (mv.autoRotate = document.documentElement.dataset.motion === "full" && !touched);
 
+let ready = false; // trang đã hiện xong, được phép tải 3D
+let broken = false; // máy này không mở được 3D
+const open = () => {
+  if (!now().c.ba || broken || vang()) return;
+  if (mv) load3d();
+  else if (ready) open3d();
+};
+
+let opening = false;
 async function open3d() {
-  if (mv) return;
+  if (mv || opening) return;
+  opening = ready = true;
   $("open3d").hidden = true;
   say("Đang mở 3D");
   const el = document.createElement("model-viewer");
@@ -166,6 +191,7 @@ async function open3d() {
   });
   el.addEventListener("error", (e) => e.detail?.type === "webglcontextlost" || give());
   mv = el;
+  opening = false;
   $("view").append(el);
   load3d();
 }
@@ -175,11 +201,15 @@ const give = () => {
   set3d(false);
   mv?.remove();
   mv = null;
-  say("Máy này không mở được 3D, bạn bấm từng góc bên dưới để xem hình.");
+  opening = false;
+  broken = true;
+  tell();
 };
+const tell = () => say(broken && now().c.ba ? "Máy này không mở được 3D, bạn bấm từng góc bên dưới để xem hình." : "");
 
 function load3d() {
   const { s, c } = now();
+  if (!c.ba) return; // trong lúc tải bộ xem, người xem đã đổi sang đôi chưa quét
   const me = turn;
   const src = `/3d/${file(s, c)}.glb`;
   mv.alt = `Đôi ${s.name}, mẫu 3D xoay được`;
@@ -218,6 +248,10 @@ addEventListener("motion", spin);
 
 /* ---------- Đổi đôi, đổi màu ---------- */
 
+broken = !can3d();
+const net = navigator.connection;
+const waiting = !broken && (net?.saveData || /2g/.test(net?.effectiveType ?? "")); // tiết kiệm dữ liệu thì chờ bấm
+
 $("tabs")?.addEventListener("click", (e) => {
   const a = e.target.closest("[data-pick]");
   if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
@@ -237,51 +271,72 @@ const rename = async (name) => {
   if (!calm()) word.animate([{ translate: "0 105%" }, { translate: "0 0" }], { duration: 420, easing: "cubic-bezier(.2,.9,.3,1)" });
 };
 
-const swatch = (s, c) => {
-  const label = document.createElement("label");
-  label.dataset.swatch = file(s, c);
-  const input = Object.assign(document.createElement("input"), { type: "radio", name: "mau", value: c.id });
-  input.checked = c.id === now().color;
-  const text = Object.assign(document.createElement("span"), { className: "hide", textContent: c.name });
-  label.append(input, text);
-  return label;
+const swatch = (s, c) => h("label", { "data-swatch": c.wall, vars: c.wall ? {} : { background: c.hex } }, h("input", { type: "radio", name: "mau", value: c.id, checked: c.id === now().c.id }), h("span", { class: "hide" }, c.name));
+
+/** Mỗi nhóm dựa vào dữ liệu nào. Chỉ vẽ lại nhóm có dữ liệu khác lần trước, để không mất con trỏ và không nháy. */
+const keys = (s, c, list) => ({ price: [s.price, s.was], colors: [s.id, s.colors], views: gocNhin(s, c).map((g) => [g.id, g.name]), tabs: list.map((x) => [x.id, x.name]) });
+const first = bay(GOC).find((s) => s.id === stage.dataset.shoe); // HTML dựng sẵn vẽ từ dữ liệu này
+let last = first ? keys(first, first.colors[0], dauTrang(bay(GOC))) : {};
+const texts = (s, c) => {
+  const next = keys(s, c, tabs());
+  const redraw = (id, make) => same(last[id], next[id]) || $(id).replaceChildren(...make());
+  tuong(stage, c);
+  stage.setAttribute("aria-label", `Xem đôi ${s.name}`);
+  chu($("name"), s.name);
+  chu($("rank"), String(s.rank));
+  redraw("price", () => gia(s));
+  chu($("intro"), s.intro);
+  $("colors").hidden = s.colors.length < 2;
+  redraw("colors", () => [$("colors").firstElementChild, ...s.colors.map((x) => swatch(s, x))]);
+  for (const i of $("colors").querySelectorAll("input")) i.checked = i.value === c.id;
+  chu($("color-name"), c.name);
+  chu($("left"), conText(s, c));
+  chu($("take"), conHang(s) ? chuWeb().nut_lay || "Lấy đôi này" : "Xem đôi khác");
+  $("take").setAttribute("href", conHang(s) ? "#dat" : "#ke");
+  redraw("views", () => (goc.length > 1 ? goc.map((g) => h("button", { type: "button", "data-see-from": g.id, "aria-pressed": String(g.id === view) }, g.name)) : []));
+  const list = $("tabs");
+  if (list) redraw("tabs", () => tabs().map((x, i) => h("a", { href: duongDoi(x.id), "data-pick": x.id }, h("small", {}, i + 1), ` ${x.name}`)));
+  last = next;
+  for (const a of list?.children ?? []) {
+    const on = a.dataset.pick === s.id;
+    on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+    if (on && list.scrollWidth > list.clientWidth) list.scrollTo({ left: a.offsetLeft - list.clientWidth / 3, behavior: calm() ? "auto" : "smooth" });
+  }
 };
 
+const keyOf = (s, c) => (c.ba ? file(s, c) : `${file(s, c)} ${c.photos}`);
+let shown = stage.dataset.wall ?? ""; // đôi và màu đang vẽ, lúc đầu là của HTML dựng sẵn
 watch(({ s, c }, change) => {
-  if (!change.shoe && !change.color) return;
+  if (!change.shoe && !change.color && !change.kho) return;
+  const other = stage.dataset.shoe !== s.id;
+  goc = gocNhin(s, c);
+  if (other || !goc.some((g) => g.id === view)) view = goc[0]?.id ?? "hong";
+  texts(s, c);
+  if (change.kho) (word.textContent = s.name), fit();
+  if (keyOf(s, c) === shown) return;
+  shown = keyOf(s, c);
   turn++;
   set3d(false);
   stage.dataset.shoe = s.id;
-  stage.dataset.wall = file(s, c);
-  if (change.shoe) {
-    view = "hong";
-    $("name").textContent = s.name;
-    $("rank").textContent = SHOES.indexOf(s) + 1;
-    $("price").textContent = money(s.price);
-    $("intro").textContent = s.intro;
-    $("colors").hidden = s.colors.length < 2;
-    $("colors").replaceChildren($("colors").firstElementChild, ...s.colors.map((x) => swatch(s, x)));
-    stage.setAttribute("aria-label", `Xem đôi ${s.name}`);
-    for (const a of $("tabs").children) a.dataset.pick === s.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  stage.toggleAttribute("data-photo", !c.ba);
+  $("ar").hidden = true;
+  if (mv) mv.inert = !c.ba;
+  $("open3d").hidden = !c.ba || !waiting || !!mv || broken;
+  tell();
+  if (other && !change.kho) {
     rename(s.name);
     if (!calm()) still.animate([{ translate: "12% 0", opacity: 0 }, { translate: "0 0", opacity: 1 }], { duration: 420, easing: "cubic-bezier(.2,.9,.3,1)" });
   }
-  $("color-name").textContent = c.name;
-  for (const img of document.querySelectorAll("[data-close-img]")) img.src = anh(`${file(s, c)}-${img.dataset.closeImg}`);
-  const close = document.querySelector("[data-close]");
-  if (close) close.dataset.wall = file(s, c);
   see(view);
-  if (mv) load3d();
+  open();
 });
 
 /* ---------- Lúc nào thì mở 3D ---------- */
 
 // Trang hiện xong mới mở. Người xem bật tiết kiệm dữ liệu hoặc mạng quá chậm thì chờ bấm.
-if (can3d()) {
-  const net = navigator.connection;
-  if (net?.saveData || /2g/.test(net?.effectiveType ?? "")) $("open3d").hidden = false;
-  else {
-    const later = () => (window.requestIdleCallback ?? setTimeout)(open3d, { timeout: 1500 });
-    document.readyState === "complete" ? later() : addEventListener("load", later);
-  }
-} else say("Máy này không mở được 3D, bạn bấm từng góc bên dưới để xem hình.");
+if (waiting) $("open3d").hidden = !now().c.ba;
+else if (!broken) {
+  const later = () => (window.requestIdleCallback ?? setTimeout)(() => ((ready = true), open()), { timeout: 1500 });
+  document.readyState === "complete" ? later() : addEventListener("load", later);
+}
+tell();

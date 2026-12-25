@@ -1,0 +1,133 @@
+/* Màu và chữ của Đế cho bộ quản trị dùng chung. */
+:root {
+  --qt-nen: #f0f0ee;
+  --qt-mat: #fff;
+  --qt-chu: #17140f;
+  --qt-phu: #5d5850;
+  --qt-vien: #dad8d1;
+  --qt-vien-o: #8a847a;
+  --qt-chinh: #a83f0c; /* cam của Đế, đậm lại cho chữ trắng đọc rõ */
+  --qt-ben: #17140f;
+  --qt-ben-phu: #b8b2a6;
+  --qt-ben-chon: #2e2920;
+  --qt-ben-vach: #ee7b3a;
+  --qt-tot: #1f6b45;
+  --qt-cho: #7a5b00;
+  --qt-xau: #a60f35;
+  --qt-mo: #857f75;
+  --qt-bo: 0px;
+  --qt-font: "Be Vietnam Pro", system-ui, sans-serif;
+  --qt-font-dau: "Anybody", system-ui, sans-serif;
+  --qt-dam: 800;
+}
+
+/* Chữ Đế đứng trên miếng đế cam, như ngoài cửa hàng */
+.de-mark {
+  display: inline-block;
+  padding-top: 0.3em;
+  border-bottom: 0.4rem solid #ee7b3a;
+  font-family: "Anybody", system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 900;
+  font-stretch: 150%;
+  line-height: 0.78;
+}
+
+/* Hình giày nằm ngang: giữ nguyên cả chiếc, đừng cắt mũi và gót */
+.qt-table img,
+.qt-photos img,
+.qt-cell-image img,
+.qt-bars img {
+  object-fit: contain;
+}
+
+/* Bốn số lớn ở Tổng quan đứng cùng một hàng, kể cả khi có ô chữ xuống hai dòng */
+.qt-stats > * {
+  align-content: start;
+}
+
+/* Ô ngày có bề ngang tối thiểu riêng, màn hình rất hẹp thì đẩy tràn cột */
+.qt-f {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.qt-f input[type="date"] {
+  min-width: 0;
+}
+
+/* ---------- Trang đăng nhập: chiếc đế dựng dọc theo thước 30 cm ---------- */
+
+.qt-door-art {
+  container-type: size;
+}
+
+.de-sole {
+  /* Trong hình, chiếc đế dài 31,2 cm chiếm 87,6% bề ngang, gót cách mép 5,1% */
+  --cm: calc(100cqh * 0.876 / 31.2);
+  position: absolute;
+  inset: 0;
+}
+
+.de-sole img {
+  position: absolute;
+  top: 50%;
+  left: 56%;
+  width: 100cqh;
+  height: auto;
+  max-width: none;
+  translate: -50% -50%;
+  rotate: 90deg;
+}
+
+.de-ruler {
+  position: absolute;
+  bottom: 5.1cqh;
+  left: clamp(3.5rem, 13cqw, 7rem);
+  width: 2.4rem;
+  height: calc(var(--cm) * 30 + 1px);
+  background:
+    repeating-linear-gradient(0deg, #f0f0ee 0 2px, transparent 2px calc(var(--cm) * 5)) 0 100% / 100% 100% no-repeat,
+    repeating-linear-gradient(0deg, #8d867a 0 1px, transparent 1px var(--cm)) 0 100% / 55% 100% no-repeat;
+}
+
+.de-ruler span {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  bottom: calc(var(--at) * var(--cm));
+  color: #f0f0ee;
+  font-size: 0.9375rem;
+  line-height: 1;
+  white-space: nowrap;
+  translate: 0 50%;
+}
+
+/* Điện thoại: khung thấp và ngang, chiếc đế nằm xuống */
+@container (max-aspect-ratio: 1000 / 1) and (min-aspect-ratio: 5 / 4) {
+  .de-sole img {
+    top: 54%;
+    left: 50%;
+    width: min(112cqw, 46rem);
+    rotate: none;
+  }
+
+  .de-ruler {
+    display: none;
+  }
+}
+
+/* ---------- Trang sửa giày: màu nào có 3D ---------- */
+
+.de-3d {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.de-3d li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.de-3d li span:last-child {
+  flex: none;
+}
