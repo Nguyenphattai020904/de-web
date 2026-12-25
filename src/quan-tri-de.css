@@ -19,6 +19,7 @@
   --qt-font: "Be Vietnam Pro", system-ui, sans-serif;
   --qt-font-dau: "Anybody", system-ui, sans-serif;
   --qt-dam: 800;
+  --qt-anh: contain; /* giày nằm ngang: giữ nguyên cả chiếc, đừng cắt mũi và gót */
 }
 
 /* Chữ Đế đứng trên miếng đế cam, như ngoài cửa hàng */
@@ -31,28 +32,6 @@
   font-weight: 900;
   font-stretch: 150%;
   line-height: 0.78;
-}
-
-/* Hình giày nằm ngang: giữ nguyên cả chiếc, đừng cắt mũi và gót */
-.qt-table img,
-.qt-photos img,
-.qt-cell-image img,
-.qt-bars img {
-  object-fit: contain;
-}
-
-/* Bốn số lớn ở Tổng quan đứng cùng một hàng, kể cả khi có ô chữ xuống hai dòng */
-.qt-stats > * {
-  align-content: start;
-}
-
-/* Ô ngày có bề ngang tối thiểu riêng, màn hình rất hẹp thì đẩy tràn cột */
-.qt-f {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.qt-f input[type="date"] {
-  min-width: 0;
 }
 
 /* ---------- Trang đăng nhập: chiếc đế dựng dọc theo thước 30 cm ---------- */

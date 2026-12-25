@@ -14,8 +14,7 @@ const cfg = shop({
   brand: { name: "Đế", site: "/", siteName: "Xem cửa hàng", mark: () => h("b", { class: "de-mark" }, "Đế") },
   store,
   reset: store.reset,
-  // Bọc thêm một vùng có tên vì bộ dùng chung đặt dòng này ngoài mọi mốc trang, axe báo lỗi "region"
-  notice: h("span", { role: "region", "aria-label": "Về bản mẫu này" }, "Bản mẫu: dữ liệu chỉ nằm trong trình duyệt này, bạn sửa thoải mái."),
+  notice: "Bản mẫu: dữ liệu chỉ nằm trong trình duyệt này, bạn sửa thoải mái.",
   door: {
     text: "Bán giày, nhận đơn, xem kho của shop mẫu Đế.",
     art: () => h("div", { class: "de-sole" }, h("div", { class: "de-ruler" }, [0, 5, 10, 15, 20, 25, 30].map((n) => h("span", { vars: { "--at": n } }, n === 30 ? "30 cm" : n))), h("img", { src: anh("canh-cam-de"), width: 1500, height: 1000, alt: "" })),
@@ -26,6 +25,7 @@ const cfg = shop({
   },
   site: {
     coCo: true,
+    donVi: "đôi",
     duong: "/doi/?giay=",
     xem: (s) => duongDoi(s.id),
     loaiMau: "Giày lười, nam",
