@@ -1,0 +1,48 @@
+---
+// Đặt thử: không gửi đi đâu, chỉ cho xem tin nhắn mà chủ shop sẽ nhận.
+import { middle, SHOES, shoe } from "../giay.mjs";
+
+const { id = SHOES[0].id } = Astro.props;
+const s = shoe(id);
+const sizes = Array.from({ length: s.sizes[1] - s.sizes[0] + 1 }, (_, i) => s.sizes[0] + i);
+---
+
+<section class="order" id="dat" aria-labelledby="dat-ten">
+  <div class="order-text">
+    <h2 id="dat-ten">Giữ một đôi</h2>
+    <p>Để lại số điện thoại, shop gọi lại xác nhận. Mở hộp mang thử rồi mới trả tiền, chật hay rộng thì đổi trong 7 ngày.</p>
+  </div>
+  <form novalidate data-order>
+    <p class="field">
+      <label for="d-doi">Đôi</label>
+      <select id="d-doi" name="doi" autocomplete="off">{SHOES.map((x) => <option value={x.id} selected={x.id === id}>{x.name}</option>)}</select>
+    </p>
+    <p class="field">
+      <label for="d-co">Cỡ</label>
+      <select id="d-co" name="co" autocomplete="off">{sizes.map((n) => <option selected={n === middle(s)}>{n}</option>)}</select>
+    </p>
+    <p class="field wide" data-color-field hidden={s.colors.length < 2}>
+      <label for="d-mau">Màu</label>
+      <select id="d-mau" name="mau" autocomplete="off">{s.colors.map((c) => <option value={c.id}>{c.name}</option>)}</select>
+    </p>
+    <p class="field wide">
+      <label for="d-ten">Tên bạn</label>
+      <input id="d-ten" name="ten" autocomplete="name" maxlength="60" aria-describedby="e-ten" />
+      <span class="error" id="e-ten" data-error="ten"></span>
+    </p>
+    <p class="field wide">
+      <label for="d-dt">Số điện thoại</label>
+      <input id="d-dt" name="dt" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" aria-describedby="e-dt" />
+      <span class="error" id="e-dt" data-error="dt"></span>
+    </p>
+    <button class="go" type="submit">Đặt thử</button>
+    <noscript><p class="small">Cần bật JavaScript để đặt thử.</p></noscript>
+  </form>
+  <div class="note" tabindex="-1" data-note hidden>
+    <p>Đây là tin chủ shop nhận được trên điện thoại:</p>
+    <blockquote data-note-text></blockquote>
+    <p class="small">Bản mẫu nên tin này không gửi đi đâu cả.</p>
+    <button type="button" data-again>Đặt đôi khác</button>
+  </div>
+  <script src="../scripts/dat.js"></script>
+</section>

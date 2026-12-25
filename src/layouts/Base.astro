@@ -1,0 +1,53 @@
+---
+import text from "../fonts/be-vietnam-400-latin.woff2?url";
+import textVi from "../fonts/be-vietnam-400-vietnamese.woff2?url";
+import wide from "../fonts/anybody-latin.woff2?url";
+import wideVi from "../fonts/anybody-vietnamese.woff2?url";
+import Motion from "../components/Motion.astro";
+import "../styles.css";
+
+interface Props {
+  title: string;
+  description: string;
+  share?: string;
+}
+const { title, description, share = "/chia-se/de.jpg" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#17140f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(share, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/chuyen-dong.js"></script>
+    {[wide, wideVi, text, textVi].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  </head>
+  <body>
+    <aside class="demo" aria-label="Về bản mẫu này">
+      <p>Bản mẫu do <a href="https://nguyenphattai.id.vn/">Nguyễn Phát Tài</a> làm, không bán hàng thật.</p>
+      <Motion />
+    </aside>
+    <slot />
+    <footer class="foot">
+      <p class="logo" aria-hidden="true">Đế</p>
+      <div>
+        <p>Đế là thương hiệu giả định. Tên giày, giá và chất liệu đều là dữ liệu mẫu. Đơn bạn đặt thử không gửi đi đâu.</p>
+        <p>
+          Mẫu 3D: <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/">Google Scanned Objects</a>, © 2020 Google LLC, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>. Đã tẩy tên hãng, thu nhỏ và đặt tên lại.
+        </p>
+      </div>
+      <p><a href="https://nguyenphattai.id.vn/dich-vu/">Làm website như thế này</a></p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+// Đo chân ra cỡ: thanh kéo nằm ngay trên thước, đầu kéo là mũi chân.
+import { anh } from "../anh.mjs";
+import co from "../anh/co.json";
+import { sizeFor } from "../giay.mjs";
+
+const start = 25;
+const rows = [22, 22.5, 23, 23.5, 24, 24.5, 25, 25.5, 26, 26.5, 27, 27.5];
+---
+
+<section class="feet" id="do-chan" aria-labelledby="do-chan-ten">
+  <div class="feet-text">
+    <h2 id="do-chan-ten">Đo chân, ra cỡ</h2>
+    <p>Đứng lên tờ giấy, gót sát tường, đánh dấu đầu ngón dài nhất. Đo từ mép giấy tới dấu rồi kéo thước cho khớp.</p>
+  </div>
+  <div class="ruler" data-ruler>
+    <div class="sole"><img src={anh("canh-cam-lat")} width={co["canh-cam-lat"][0]} height={co["canh-cam-lat"][1]} alt="" loading="lazy" data-sole /></div>
+    <div class="ticks" aria-hidden="true"></div>
+    <input type="range" min="0" max="30" step="0.5" value={start} aria-label="Chiều dài bàn chân" aria-valuetext={`${start} cm, cỡ ${sizeFor(start)}`} data-cm />
+    <ol aria-hidden="true">{[0, 5, 10, 15, 20, 25, 30].map((n) => <li data-at={n}>{n}{n === 30 && " cm"}</li>)}</ol>
+  </div>
+  <p class="answer" aria-live="polite">
+    <span>Chân dài <b data-cm-text>25 cm</b> thì đi cỡ</span>
+    <strong>{sizeFor(start)}</strong>
+  </p>
+  <p class="fit" data-fit></p>
+  <details>
+    <summary>Xem cả bảng cỡ</summary>
+    <table>
+      <thead><tr><th scope="col">Bàn chân dài</th><th scope="col">Cỡ</th></tr></thead>
+      <tbody>{rows.map((cm) => <tr><td>{String(cm).replace(".", ",")} cm</td><td>{sizeFor(cm)}</td></tr>)}</tbody>
+    </table>
+    <p class="small">Bảng quy đổi chung. Shop thật dùng bảng cỡ của chính form giày mình.</p>
+  </details>
+  <script src="../scripts/do-chan.js"></script>
+</section>

@@ -1,0 +1,30 @@
+---
+// Kệ giày: năm đôi đứng cạnh nhau, giữ đúng tỉ lệ thật vì chụp từ bản quét cùng một khoảng cách.
+import { anh } from "../anh.mjs";
+import co from "../anh/co.json";
+import { file, money, SHOES } from "../giay.mjs";
+
+const { but } = Astro.props;
+const list = SHOES.filter((s) => s.id !== but);
+---
+
+<section class="shelf" id="ke" aria-labelledby="ke-ten">
+  <h2 id="ke-ten"><slot>Năm đôi bán chạy nhất</slot></h2>
+  <ul tabindex="0" aria-labelledby="ke-ten">
+    {
+      list.map((s) => (
+        <li data-wall={file(s, s.colors[0])}>
+          <a href={`/doi/${s.id}/`}>
+            <span class="stand" data-size={s.id}>
+              <img src={anh(`${file(s, s.colors[0])}-ke`)} width={co[`${file(s, s.colors[0])}-ke`][0]} height={co[`${file(s, s.colors[0])}-ke`][1]} alt="" loading="lazy" />
+            </span>
+            <b>{s.name}</b>
+            <span>{s.type}</span>
+            <span>{money(s.price)}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="small">Hình giữ đúng tỉ lệ thật: đôi nào to hơn ngoài đời thì trên kệ cũng to hơn.</p>
+</section>

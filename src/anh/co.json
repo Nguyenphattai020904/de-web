@@ -1,0 +1,58 @@
+{
+ "canh-cam-ke": [
+  746,
+  275
+ ],
+ "canh-cam-lat": [
+  765,
+  274
+ ],
+ "canh-hong-ke": [
+  757,
+  284
+ ],
+ "canh-hong-lat": [
+  776,
+  277
+ ],
+ "canh-reu-ke": [
+  758,
+  288
+ ],
+ "canh-reu-lat": [
+  777,
+  275
+ ],
+ "go-mat-ke": [
+  583,
+  455
+ ],
+ "go-mat-lat": [
+  591,
+  221
+ ],
+ "linh-reu-ke": [
+  781,
+  384
+ ],
+ "linh-reu-lat": [
+  804,
+  295
+ ],
+ "luoi-xanh-ke": [
+  686,
+  236
+ ],
+ "luoi-xanh-lat": [
+  701,
+  282
+ ],
+ "sen-hong-ke": [
+  612,
+  296
+ ],
+ "sen-hong-lat": [
+  623,
+  211
+ ]
+}

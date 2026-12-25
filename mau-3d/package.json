@@ -1,0 +1,16 @@
+{
+  "name": "de-web-mau-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dung": "node dung.mjs",
+    "chup": "node chup.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "*",
+    "playwright-core": "*",
+    "sharp": "*"
+  }
+}

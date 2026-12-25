@@ -1,0 +1,18 @@
+---
+import Foot from "../components/Foot.astro";
+import Order from "../components/Order.astro";
+import Shelf from "../components/Shelf.astro";
+import Stage from "../components/Stage.astro";
+import Base from "../layouts/Base.astro";
+import { SHOES } from "../giay.mjs";
+---
+
+<Base title="Đế, giày xem được cả mặt dưới" description="Năm đôi bán chạy, xoay 3D xem đủ mọi góc, lật cả đế lên. Website mẫu, không bán hàng thật.">
+  <main>
+    <h1 class="hide">Đế, năm đôi giày bán chạy xem được bằng 3D</h1>
+    <Stage id={SHOES[0].id} />
+    <Shelf />
+    <Foot />
+    <Order />
+  </main>
+</Base>

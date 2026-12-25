@@ -1,0 +1,75 @@
+---
+// Sân khấu: tường lấy màu đế, tên giày to phía sau, giày 3D phía trước.
+// Có sẵn hình chụp từng góc, nên máy không chạy được 3D vẫn xem đủ năm góc.
+import { anh } from "../anh.mjs";
+import { file, money, SHOES, shoe, VIEWS } from "../giay.mjs";
+
+interface Props {
+  id: string;
+  only?: boolean; // trang của riêng một đôi: không có hàng tên để đổi đôi
+}
+const { id, only = false } = Astro.props;
+const s = shoe(id);
+const c = s.colors[0];
+const Name = only ? "h1" : "h2";
+---
+
+<section class="stage" data-stage data-shoe={s.id} data-wall={file(s, c)} aria-label={`Xem đôi ${s.name}`}>
+  <div class="paint" aria-hidden="true"></div>
+  <header class="head">
+    <a class="logo" href="/" aria-label="Đế, về trang đầu">Đế</a>
+    <nav aria-label="Chính">
+      <a href="/#ke">Năm đôi</a>
+      <a href="/#do-chan">Đo chân</a>
+      <a href="#dat">Đặt giày</a>
+    </nav>
+  </header>
+
+  {
+    only ? (
+      <p class="tabs back"><a href="/">Xem cả năm đôi bán chạy</a></p>
+    ) : (
+      <div class="tabs" role="group" aria-label="Năm đôi bán chạy nhất" data-tabs>
+        {SHOES.map((x, i) => (
+          <a href={`/doi/${x.id}/`} data-pick={x.id} aria-current={x.id === s.id ? "true" : undefined}>
+            <small>{i + 1}</small> {x.name}
+          </a>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="set">
+    <p class="word" aria-hidden="true"><span data-word>{s.name}</span></p>
+    <div class="view" data-view>
+      <img src={anh(`${file(s, c)}-hong`)} width="1500" height="1000" alt={`Đôi ${s.name}, nhìn bên hông`} fetchpriority="high" data-still />
+    </div>
+    <p class="hint" data-hint role="status"></p>
+    <button class="zoom" type="button" aria-pressed="false" data-zoom hidden>Phóng to</button>
+  </div>
+
+  <div class="panel">
+    <div class="look">
+      <div class="views" role="group" aria-label="Góc nhìn" data-views>
+        {VIEWS.map((v) => <button type="button" data-see-from={v.id} aria-pressed={v.id === "hong" ? "true" : "false"}>{v.name}</button>)}
+      </div>
+      <p class="see" aria-live="polite" data-see>{s.see.hong}</p>
+    </div>
+    <div class="who">
+      <p class="rank">Bán chạy số <span data-rank>{SHOES.indexOf(s) + 1}</span></p>
+      <Name data-name>{s.name}</Name>
+      <p class="price" data-price>{money(s.price)}</p>
+      <p class="intro" data-intro>{s.intro}</p>
+      <fieldset class="colors" data-colors hidden={s.colors.length < 2}>
+        <legend>Màu: <span data-color-name>{c.name}</span></legend>
+        {s.colors.map((x, i) => <label data-swatch={file(s, x)}><input type="radio" name="mau" value={x.id} checked={i === 0} /><span class="hide">{x.name}</span></label>)}
+      </fieldset>
+    </div>
+    <div class="act">
+      <a class="go" href="#dat" data-take>Lấy đôi này</a>
+      <button class="floor" type="button" data-ar hidden>Đặt thử xuống sàn nhà bạn</button>
+      <button class="floor" type="button" data-open3d hidden>Xem 3D</button>
+    </div>
+  </div>
+  <script src="../scripts/san-khau.js"></script>
+</section>
