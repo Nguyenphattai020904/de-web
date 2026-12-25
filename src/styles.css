@@ -131,6 +131,17 @@ s {
   font-size: clamp(0.8125rem, 0.7rem + 0.4vw, 0.875rem);
 }
 
+.demo-switch {
+  padding-block: 0.15rem;
+  font-weight: 650;
+}
+
+@media (min-width: 45rem) {
+  .demo-switch {
+    margin-left: auto; /* đứng cạnh ô chuyển động, không trôi giữa thanh */
+  }
+}
+
 .motion {
   display: flex;
   flex-wrap: wrap;
