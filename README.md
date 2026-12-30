@@ -1,4 +1,19 @@
-# Đế
+# Đế, shop giày xem bằng 3D
+
+**Xem demo: https://giay.nguyenphattai.id.vn**
+
+[![Đế, shop giày xem bằng 3D](public/chia-se/de.jpg)](https://giay.nguyenphattai.id.vn)
+
+Xoay từng đôi giày bằng 3D, đo chân ra cỡ, đặt thử, có trang quản trị đăng nhập được.
+
+- **Công nghệ:** Astro, CSS thuần, JavaScript, model-viewer (3D), Cloudflare Workers
+- **Người làm:** Nguyễn Phát Tài, https://nguyenphattai.id.vn
+- **Bản mẫu:** thương hiệu, giá và thông tin cửa hàng là giả định, không bán hàng thật
+- **Bản quyền:** mã để xem và tham khảo. Muốn dùng lại thì hỏi tôi trước. Phông, ảnh, mẫu 3D của người khác theo giấy phép riêng của họ
+
+Lệnh nào có đường dẫn `D:/TAI/...` thì dùng công cụ trên máy của tôi, không nằm trong kho này. Chạy và build web thì không cần tới.
+
+---
 
 Shop giày mẫu của Nguyễn Phát Tài: xem giày bằng 3D, đo chân ra cỡ, đặt thử, có trang quản trị. Thương hiệu, giá và số điện thoại đều là giả định.
 
