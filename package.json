@@ -7,10 +7,14 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "kiem": "node kiem/quan-tri.mjs"
   },
   "dependencies": {
     "@google/model-viewer": "^4.4.0",
     "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
   }
 }
